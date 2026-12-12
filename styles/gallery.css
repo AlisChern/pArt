@@ -27,6 +27,7 @@
 }
 
 .gallery__card {
+  position: relative;
   margin: 0 auto;
   padding: 5%;
   width: min(100%, 400px);
@@ -34,7 +35,7 @@
   transition: box-shadow .3s;
 
   &:hover,
-  &:focus-visible {
+  &:has(.gallery__card-link:focus-visible) {
     box-shadow: 0 0 40px -15px var(--green-co);
 
     .gallery__card-block {
@@ -74,6 +75,17 @@
   box-shadow: 0 0 15px -10px var(--black-co);
 }
 
+.gallery__card-remove {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  z-index: 9;
+
+  &:hover {
+    color: var(--green-co);
+  }
+}
+
 .gallery__card-img {
   width: 100%;
   height: 100%;
@@ -94,6 +106,14 @@
   font-weight: 500;
   letter-spacing: 1px;
   hyphens: auto;
+}
+
+.gallery__card-link::after {
+  cursor: default;
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
 }
 
 @media (max-width: 992px) {

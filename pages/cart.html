@@ -1,25 +1,25 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300..700;1,300..700&display=swap"
-    rel="stylesheet">
+    rel="stylesheet" />
 
-  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml" />
 
-  <link rel="stylesheet" href="../styles/tokens.css">
-  <link rel="stylesheet" href="../styles/reset.css">
-  <link rel="stylesheet" href="../styles/base.css">
-  <link rel="stylesheet" href="../styles/header.css">
-  <link rel="stylesheet" href="../styles/gallery.css">
-  <link rel="stylesheet" href="../styles/checkout.css">
-  <link rel="stylesheet" href="../styles/footer.css">
+  <link rel="stylesheet" href="../styles/tokens.css" />
+  <link rel="stylesheet" href="../styles/reset.css" />
+  <link rel="stylesheet" href="../styles/base.css" />
+  <link rel="stylesheet" href="../styles/header.css" />
+  <link rel="stylesheet" href="../styles/gallery.css" />
+  <link rel="stylesheet" href="../styles/checkout.css" />
+  <link rel="stylesheet" href="../styles/footer.css" />
 
   <title>pArt: Корзина</title>
 </head>
@@ -27,7 +27,6 @@
 <body>
   <header class="header">
     <div class="container header__container">
-
       <a href="../index.html" class="logo" aria-label="pArt — на главную">
         <svg class="logo__icon" width="63" height="44" aria-hidden="true">
           <use href="../assets/icons/sprites.svg#logo-icon"></use>
@@ -56,7 +55,7 @@
 
       <div class="header__inner">
         <a href="./cart.html" class="header__cart" aria-label="Перейти в корзину товаров">
-          <svg class="logo__icon" width="27" height="22" aria-hidden="true">
+          <svg class="header__cart-icon" width="27" height="22" aria-hidden="true">
             <use href="../assets/icons/sprites.svg#cart-icon"></use>
           </svg>
         </a>
@@ -67,12 +66,10 @@
           </svg>
         </button>
       </div>
-
     </div>
 
     <div class="mob-menu" id="mob-menu-id" popover="auto">
       <div class="mob-menu__inner">
-
         <button class="mob-menu__close" type="button" popovertarget="mob-menu-id" popovertargetaction="hide"
           aria-label="Закрыть меню навигации">
           <svg class="mob-menu__close-icon" width="25" height="22" aria-hidden="true">
@@ -99,26 +96,18 @@
             </li>
           </ul>
         </nav>
-
       </div>
     </div>
   </header>
 
-
   <main class="main" id="main">
     <section class="gallery" id="gallery-id">
       <div class="gallery__container container">
-
         <div class="gallery__header">
-
           <div class="gallery__inner">
-            <span class="gallery__header-subtitle subtitle">
-              ваш выбор
-            </span>
+            <span class="gallery__header-subtitle subtitle"> ваш выбор </span>
 
-            <h1 class="gallery__header-title title">
-              Ваша коллекция.
-            </h1>
+            <h1 class="gallery__header-title title">Ваша коллекция.</h1>
           </div>
 
           <div class="gallery__inner">
@@ -134,18 +123,23 @@
               </svg>
             </a>
           </div>
-
         </div>
 
         <div class="gallery__cards">
 
-          <a class="gallery__card" href="./flat_7.html">
-
+          <article class="gallery__card">
             <div class="gallery__card-preview">
               <div class="gallery__card-wrapper">
+                <button type="button" class="gallery__card-remove" aria-label="Удалить товар из корзины"
+                  onclick="this.closest('.gallery__card').remove()">
+                  <svg class="gallery__card-cross" width="25" height="22" aria-hidden="true">
+                    <use href="../assets/icons/sprites.svg#cross-icon"></use>
+                  </svg>
+                </button>
+
                 <img class="gallery__card-img" src="../assets/images/flat_7.webp"
                   alt="Постер «Песец». Автор - Крис @Hritikdesign" width="200" height="200" loading="lazy"
-                  decoding="async">
+                  decoding="async" />
               </div>
 
               <div class="gallery__card-block">
@@ -157,23 +151,27 @@
 
             <div class="gallery__card-info">
               <h2 class="gallery__card-title">
-                Песец
+                <a href="./flat_7.html" class="gallery__card-link">Песец</a>
                 <span class="gallery__card-price">690₽</span>
               </h2>
 
-              <p class="gallery__card-desc description">
-                Крис @Hritikdesign
-              </p>
+              <p class="gallery__card-desc description">Крис @Hritikdesign</p>
             </div>
-          </a>
+          </article>
 
-          <a class="gallery__card" href="./real_8.html">
-
+          <article class="gallery__card">
             <div class="gallery__card-preview">
               <div class="gallery__card-wrapper">
+                <button type="button" class="gallery__card-remove" aria-label="Удалить товар из корзины"
+                  onclick="this.closest('.gallery__card').remove()">
+                  <svg class="gallery__card-cross" width="25" height="22" aria-hidden="true">
+                    <use href="../assets/icons/sprites.svg#cross-icon"></use>
+                  </svg>
+                </button>
+
                 <img class="gallery__card-img" src="../assets/images/real_8.webp"
                   alt="Постер «Космическая любовь». Автор - Артур @atbzdesign" width="200" height="200" loading="lazy"
-                  decoding="async">
+                  decoding="async" />
               </div>
 
               <div class="gallery__card-block">
@@ -185,27 +183,22 @@
 
             <div class="gallery__card-info">
               <h2 class="gallery__card-title">
-                Космическая любовь
+                <a href="./real_8.html" class="gallery__card-link">Космическая любовь</a>
                 <span class="gallery__card-price">1990₽</span>
               </h2>
 
-              <p class="gallery__card-desc description">
-                Артур @atbzdesign
-              </p>
+              <p class="gallery__card-desc description">Артур @atbzdesign</p>
             </div>
-          </a>
+          </article>
 
         </div>
       </div>
     </section>
 
-
     <section class="checkout" id="checkout-id">
       <div class="checkout__container container">
         <div class="checkout__inner">
-
           <a class="checkout__link link--comeback" href="../index.html">
-
             <svg class="checkout__link-icon arrow--left" width="18" height="18" aria-hidden="true">
               <use href="../assets/icons/sprites.svg#arrow-icon"></use>
             </svg>
@@ -215,15 +208,10 @@
 
         <div class="checkout__inner">
           <div class="checkout__total">
-            <h3 class="checkout__text">
-              Итого
-            </h3>
+            <h3 class="checkout__text">Итого</h3>
 
-            <span class="checkout__price">
-              2680 ₽
-            </span>
+            <span class="checkout__price"> 2680 ₽ </span>
           </div>
-
 
           <a href="./checkout.html" class="checkout__btn button button--dark">
             Перейти к оформлению
@@ -232,16 +220,13 @@
             </svg>
           </a>
         </div>
-
       </div>
     </section>
   </main>
 
-
   <footer class="footer" id="contacts-id">
     <div class="footer__container container">
       <nav class="footer__nav">
-
         <div class="footer__nav-inner">
           <a href="../index.html" class="logo" aria-label="pArt — на главную">
             <svg class="logo__icon" width="63" height="44" aria-hidden="true">
@@ -257,7 +242,6 @@
         <div class="footer__nav-inner">
           <span class="footer__nav-subtitle subtitle">ОТКРЫВАЙТЕ</span>
           <ul class="footer__nav-list">
-
             <li class="footer__nav-item">
               <a href="../index.html#artists-id" class="footer__nav-link">Художники</a>
             </li>
@@ -269,14 +253,12 @@
             <li class="footer__nav-item">
               <a href="../index.html#about-id" class="footer__nav-link">Наша история</a>
             </li>
-
           </ul>
         </div>
 
         <div class="footer__nav-inner">
           <span class="footer__nav-subtitle subtitle">НАПИШИТЕ НАМ</span>
           <ul class="footer__nav-list">
-
             <li class="footer__nav-item">
               <a href="mailto:hello@part.gallery" class="footer__nav-link">hello@part.gallery</a>
             </li>
@@ -289,14 +271,12 @@
                 </svg>
               </a>
             </li>
-
           </ul>
         </div>
 
         <div class="footer__nav-inner">
           <span class="footer__nav-subtitle subtitle">ВДОХНОВЛЯЙТЕСЬ</span>
           <ul class="footer__nav-list">
-
             <li class="footer__nav-item">
               <a href="https://www.instagram.com" class="footer__nav-link" target="_blank" rel="noopener noreferrer">
                 Instagram
@@ -314,10 +294,8 @@
                 </svg>
               </a>
             </li>
-
           </ul>
         </div>
-
       </nav>
 
       <div class="footer__wrapper">
