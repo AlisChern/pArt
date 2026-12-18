@@ -131,7 +131,7 @@
             <div class="gallery__card-preview">
               <div class="gallery__card-wrapper">
                 <button type="button" class="gallery__card-remove" aria-label="Удалить товар из корзины"
-                  onclick="this.closest('.gallery__card').remove()">
+                  onclick="recalculatePrice(this);">
                   <svg class="gallery__card-cross" width="25" height="22" aria-hidden="true">
                     <use href="../assets/icons/sprites.svg#cross-icon"></use>
                   </svg>
@@ -152,7 +152,7 @@
             <div class="gallery__card-info">
               <h2 class="gallery__card-title">
                 <a href="./flat_7.html" class="gallery__card-link">Песец</a>
-                <span class="gallery__card-price">690₽</span>
+                <span class="gallery__card-price"><span id="article_price_2">690</span>₽</span>
               </h2>
 
               <p class="gallery__card-desc description">Крис @Hritikdesign</p>
@@ -163,7 +163,7 @@
             <div class="gallery__card-preview">
               <div class="gallery__card-wrapper">
                 <button type="button" class="gallery__card-remove" aria-label="Удалить товар из корзины"
-                  onclick="this.closest('.gallery__card').remove()">
+                  onclick="recalculatePrice(this);">
                   <svg class="gallery__card-cross" width="25" height="22" aria-hidden="true">
                     <use href="../assets/icons/sprites.svg#cross-icon"></use>
                   </svg>
@@ -184,7 +184,7 @@
             <div class="gallery__card-info">
               <h2 class="gallery__card-title">
                 <a href="./real_8.html" class="gallery__card-link">Космическая любовь</a>
-                <span class="gallery__card-price">1990₽</span>
+                <span class="gallery__card-price"><span id="article_price_1">1990</span>₽</span>
               </h2>
 
               <p class="gallery__card-desc description">Артур @atbzdesign</p>
@@ -210,7 +210,7 @@
           <div class="checkout__total">
             <h3 class="checkout__text">Итого</h3>
 
-            <span class="checkout__price"> 2680 ₽ </span>
+            <span class="checkout__price"> <span id="dynamic_price">2680</span>₽</span>
           </div>
 
           <a href="./checkout.html" class="checkout__btn button button--dark">
@@ -313,5 +313,23 @@
     </div>
   </footer>
 </body>
+
+<script>
+  function recalculatePrice(elem) {
+    elem.closest('.gallery__card').remove();
+
+    let price_first = 0;
+    let price_second = 0;
+
+    price_first = document.getElementById("article_price_1")?.innerText;
+    price_second = document.getElementById("article_price_2")?.innerText;
+
+    if (price_first == undefined) price_first = 0;
+    if (price_second == undefined) price_second = 0;
+
+    sum = Number(price_first) + Number(price_second);
+    document.getElementById("dynamic_price").innerHTML = sum;
+  }
+</script>
 
 </html>
